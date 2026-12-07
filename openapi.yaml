@@ -1,0 +1,1776 @@
+openapi: 3.0.3
+info:
+  title: 宠物上门喂养 API
+  version: 1.0.0
+paths:
+  /api/addresses/:
+    get:
+      operationId: addresses_list
+      tags:
+      - addresses
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AddressData'
+          description: ''
+    post:
+      operationId: addresses_create
+      tags:
+      - addresses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressData'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AddressData'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddressData'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddressData'
+          description: ''
+  /api/addresses/{id}/:
+    get:
+      operationId: addresses_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 address 的 唯一整数值。
+        required: true
+      tags:
+      - addresses
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddressData'
+          description: ''
+    put:
+      operationId: addresses_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 address 的 唯一整数值。
+        required: true
+      tags:
+      - addresses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressData'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AddressData'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddressData'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddressData'
+          description: ''
+    patch:
+      operationId: addresses_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 address 的 唯一整数值。
+        required: true
+      tags:
+      - addresses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAddressData'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAddressData'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAddressData'
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddressData'
+          description: ''
+    delete:
+      operationId: addresses_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 address 的 唯一整数值。
+        required: true
+      tags:
+      - addresses
+      security:
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionOutput'
+          description: ''
+  /api/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/banners/:
+    get:
+      operationId: banners_list
+      tags:
+      - banners
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BannerData'
+          description: ''
+  /api/orders/:
+    get:
+      operationId: orders_list
+      tags:
+      - orders
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderPage'
+          description: ''
+    post:
+      operationId: orders_create
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CheckoutInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CheckoutInput'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderData'
+          description: ''
+  /api/orders/{number}/:
+    get:
+      operationId: orders_retrieve
+      parameters:
+      - in: path
+        name: number
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderData'
+          description: ''
+  /api/orders/{number}/cancel/:
+    post:
+      operationId: orders_cancel_create
+      parameters:
+      - in: path
+        name: number
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderData'
+          description: ''
+  /api/orders/{number}/pay/:
+    post:
+      operationId: orders_pay_create
+      parameters:
+      - in: path
+        name: number
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOutput'
+          description: ''
+  /api/orders/{number}/receive/:
+    post:
+      operationId: orders_receive_create
+      parameters:
+      - in: path
+        name: number
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderData'
+          description: ''
+  /api/orders/{number}/refunds/:
+    post:
+      operationId: orders_refunds_create
+      parameters:
+      - in: path
+        name: number
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundInput'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundData'
+          description: ''
+  /api/orders/{number}/review/:
+    post:
+      operationId: orders_review_create
+      parameters:
+      - in: path
+        name: number
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewData'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewData'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewData'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewData'
+          description: ''
+  /api/orders/{number}/sync/:
+    post:
+      operationId: orders_sync_create
+      parameters:
+      - in: path
+        name: number
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderData'
+          description: ''
+  /api/orders/{number}/tickets/:
+    get:
+      operationId: orders_tickets_list
+      parameters:
+      - in: path
+        name: number
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TicketData'
+          description: ''
+    post:
+      operationId: orders_tickets_create
+      parameters:
+      - in: path
+        name: number
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TicketInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TicketInput'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketData'
+          description: ''
+  /api/pets/:
+    get:
+      operationId: pets_list
+      tags:
+      - pets
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PetData'
+          description: ''
+    post:
+      operationId: pets_create
+      tags:
+      - pets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PetData'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PetData'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PetData'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PetData'
+          description: ''
+  /api/pets/{id}/:
+    get:
+      operationId: pets_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 pet 的 唯一整数值。
+        required: true
+      tags:
+      - pets
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PetData'
+          description: ''
+    put:
+      operationId: pets_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 pet 的 唯一整数值。
+        required: true
+      tags:
+      - pets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PetData'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PetData'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PetData'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PetData'
+          description: ''
+    patch:
+      operationId: pets_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 pet 的 唯一整数值。
+        required: true
+      tags:
+      - pets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPetData'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPetData'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPetData'
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PetData'
+          description: ''
+    delete:
+      operationId: pets_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 pet 的 唯一整数值。
+        required: true
+      tags:
+      - pets
+      security:
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/products/:
+    get:
+      operationId: products_list
+      tags:
+      - products
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductData'
+          description: ''
+  /api/products/{id}/:
+    get:
+      operationId: products_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 product 的 唯一整数值。
+        required: true
+      tags:
+      - products
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductData'
+          description: ''
+  /api/quote/:
+    post:
+      operationId: quote_create
+      tags:
+      - quote
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutSelection'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CheckoutSelection'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CheckoutSelection'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteOutput'
+          description: ''
+  /api/schema/:
+    get:
+      operationId: schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - ckb
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - ug
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
+      tags:
+      - schema
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/services/:
+    get:
+      operationId: services_list
+      tags:
+      - services
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ServiceData'
+          description: ''
+  /api/services/{id}/:
+    get:
+      operationId: services_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 service 的 唯一整数值。
+        required: true
+      tags:
+      - services
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceData'
+          description: ''
+  /api/sitter/metrics/:
+    get:
+      operationId: sitter_metrics_retrieve
+      tags:
+      - sitter
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsOutput'
+          description: ''
+  /api/sitter/tasks/:
+    get:
+      operationId: sitter_tasks_list
+      tags:
+      - sitter
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SitterVisitData'
+          description: ''
+  /api/sitter/tasks/{id}/:
+    get:
+      operationId: sitter_tasks_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - sitter
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SitterVisitData'
+          description: ''
+    post:
+      operationId: sitter_tasks_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - sitter
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VisitAction'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VisitAction'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VisitAction'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SitterVisitData'
+          description: ''
+        '204':
+          description: No response body
+  /api/slots/:
+    get:
+      operationId: slots_list
+      tags:
+      - slots
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SlotData'
+          description: ''
+components:
+  schemas:
+    ActionEnum:
+      enum:
+      - accept
+      - reject
+      - arrive
+      - finish
+      - issue
+      type: string
+      description: |-
+        * `accept` - accept
+        * `reject` - reject
+        * `arrive` - arrive
+        * `finish` - finish
+        * `issue` - issue
+    AddressData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        contact:
+          type: string
+          maxLength: 40
+        phone:
+          type: string
+          maxLength: 24
+        area:
+          type: string
+          maxLength: 60
+        detail:
+          type: string
+          maxLength: 180
+      required:
+      - area
+      - contact
+      - detail
+      - id
+      - phone
+    BannerData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 80
+        image_url:
+          type: string
+          format: uri
+          maxLength: 200
+        placement:
+          $ref: '#/components/schemas/PlacementEnum'
+        service:
+          type: integer
+          nullable: true
+        product:
+          type: integer
+          nullable: true
+      required:
+      - id
+      - image_url
+      - placement
+      - title
+    CheckoutInput:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        address:
+          type: integer
+          minimum: 1
+        pet:
+          type: integer
+          minimum: 1
+        slots:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+          maxItems: 14
+          minItems: 1
+        sku:
+          type: integer
+          minimum: 1
+        quantity:
+          type: integer
+          maximum: 20
+          minimum: 1
+        request_key:
+          type: string
+          format: uuid
+        expected_total:
+          type: integer
+          minimum: 1
+      required:
+      - address
+      - expected_total
+      - kind
+      - request_key
+    CheckoutSelection:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        address:
+          type: integer
+          minimum: 1
+        pet:
+          type: integer
+          minimum: 1
+        slots:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+          maxItems: 14
+          minItems: 1
+        sku:
+          type: integer
+          minimum: 1
+        quantity:
+          type: integer
+          maximum: 20
+          minimum: 1
+      required:
+      - address
+      - kind
+    DemoRoleEnum:
+      enum:
+      - user
+      - sitter
+      type: string
+      description: |-
+        * `user` - user
+        * `sitter` - sitter
+    KindEnum:
+      enum:
+      - care
+      - shop
+      type: string
+      description: |-
+        * `care` - 上门喂养
+        * `shop` - 商城
+    LogData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        event:
+          type: string
+          maxLength: 24
+        note:
+          type: string
+          maxLength: 1000
+        checklist: {}
+        photo:
+          type: string
+          readOnly: true
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created
+      - event
+      - id
+      - photo
+    LoginInput:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 200
+        demo_role:
+          $ref: '#/components/schemas/DemoRoleEnum'
+    MetricsOutput:
+      type: object
+      properties:
+        accepted:
+          type: integer
+        completed:
+          type: integer
+        punctual:
+          type: integer
+        arrivals:
+          type: integer
+        issues:
+          type: integer
+        issue_base:
+          type: integer
+        punctual_rate:
+          type: number
+          format: double
+          nullable: true
+        issue_rate:
+          type: number
+          format: double
+          nullable: true
+      required:
+      - accepted
+      - arrivals
+      - completed
+      - issue_base
+      - issue_rate
+      - issues
+      - punctual
+      - punctual_rate
+    ModeEnum:
+      enum:
+      - demo
+      - wechat
+      type: string
+      description: |-
+        * `demo` - demo
+        * `wechat` - wechat
+    OrderData:
+      type: object
+      properties:
+        number:
+          type: string
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        status:
+          $ref: '#/components/schemas/OrderStatus'
+        title:
+          type: string
+          maxLength: 160
+        total:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          title: 金额（分）
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+        address: {}
+        pet: {}
+        expires:
+          type: string
+          format: date-time
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        carrier:
+          type: string
+          maxLength: 60
+        tracking:
+          type: string
+          maxLength: 80
+        visits:
+          type: array
+          items:
+            $ref: '#/components/schemas/VisitData'
+        refunds:
+          type: array
+          items:
+            $ref: '#/components/schemas/RefundData'
+        review:
+          allOf:
+          - $ref: '#/components/schemas/ReviewData'
+          readOnly: true
+          nullable: true
+      required:
+      - address
+      - created
+      - expires
+      - kind
+      - number
+      - refunds
+      - review
+      - title
+      - total
+      - visits
+    OrderPage:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderSummary'
+        next_cursor:
+          type: string
+      required:
+      - next_cursor
+      - results
+    OrderStatus:
+      enum:
+      - pending
+      - paid
+      - shipped
+      - complete
+      - closed
+      - refunded
+      type: string
+      description: |-
+        * `pending` - 待付款
+        * `paid` - 已付款
+        * `shipped` - 已发货
+        * `complete` - 已完成
+        * `closed` - 已关闭
+        * `refunded` - 已退款
+    OrderSummary:
+      type: object
+      properties:
+        number:
+          type: string
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        status:
+          $ref: '#/components/schemas/OrderStatus'
+        title:
+          type: string
+          maxLength: 160
+        total:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          title: 金额（分）
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created
+      - kind
+      - number
+      - title
+      - total
+    PatchedAddressData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        contact:
+          type: string
+          maxLength: 40
+        phone:
+          type: string
+          maxLength: 24
+        area:
+          type: string
+          maxLength: 60
+        detail:
+          type: string
+          maxLength: 180
+    PatchedPetData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 40
+        species:
+          type: string
+          maxLength: 30
+        notes:
+          type: string
+          maxLength: 500
+    PaymentOutput:
+      type: object
+      properties:
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+        parameters:
+          $ref: '#/components/schemas/PaymentParameters'
+      required:
+      - mode
+    PaymentParameters:
+      type: object
+      properties:
+        timeStamp:
+          type: string
+        nonceStr:
+          type: string
+        package:
+          type: string
+        signType:
+          type: string
+        paySign:
+          type: string
+      required:
+      - nonceStr
+      - package
+      - paySign
+      - signType
+      - timeStamp
+    PetData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 40
+        species:
+          type: string
+          maxLength: 30
+        notes:
+          type: string
+          maxLength: 500
+      required:
+      - id
+      - name
+      - species
+    PlacementEnum:
+      enum:
+      - carousel
+      - ad
+      type: string
+      description: |-
+        * `carousel` - 轮播
+        * `ad` - 广告
+    ProductData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        image_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        category:
+          type: string
+          maxLength: 50
+        skus:
+          type: array
+          items:
+            $ref: '#/components/schemas/SKUData'
+      required:
+      - description
+      - id
+      - name
+      - skus
+    QuoteOutput:
+      type: object
+      properties:
+        total:
+          type: integer
+      required:
+      - total
+    RefundData:
+      type: object
+      properties:
+        number:
+          type: string
+          readOnly: true
+        visit:
+          type: integer
+          nullable: true
+        amount:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        reason:
+          type: string
+          maxLength: 240
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RefundStatus'
+          default: requested
+        decision_note:
+          type: string
+          maxLength: 240
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - created
+      - number
+      - reason
+    RefundInput:
+      type: object
+      properties:
+        visit:
+          type: integer
+          minimum: 1
+        reason:
+          type: string
+          maxLength: 240
+      required:
+      - reason
+    RefundStatus:
+      enum:
+      - requested
+      - submitted
+      - success
+      - rejected
+      - failed
+      type: string
+      description: |-
+        * `requested` - 待审核
+        * `submitted` - 退款处理中
+        * `success` - 退款成功
+        * `rejected` - 已驳回
+        * `failed` - 退款失败
+    ReviewData:
+      type: object
+      properties:
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        comment:
+          type: string
+          maxLength: 500
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created
+      - rating
+    SKUData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        label:
+          type: string
+          maxLength: 100
+        price:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          title: 单价（分）
+        stock:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          title: 可售库存
+      required:
+      - id
+      - label
+      - price
+      - stock
+    ServiceData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        description:
+          type: string
+        price:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          title: 单次价格（分）
+        checklist:
+          description: 例如 ["添粮", "换水", "清理猫砂"]
+      required:
+      - description
+      - id
+      - name
+      - price
+    SessionOutput:
+      type: object
+      properties:
+        token:
+          type: string
+        name:
+          type: string
+        sitter:
+          type: boolean
+      required:
+      - name
+      - sitter
+      - token
+    SitterVisitData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        starts:
+          type: string
+          format: date-time
+        ends:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/VisitStatus'
+        cost:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        offer_until:
+          type: string
+          format: date-time
+          nullable: true
+        arrived_at:
+          type: string
+          format: date-time
+          nullable: true
+        finished_at:
+          type: string
+          format: date-time
+          nullable: true
+        checklist: {}
+        refund_pending:
+          type: boolean
+          readOnly: true
+        logs:
+          type: array
+          items:
+            $ref: '#/components/schemas/LogData'
+        title:
+          type: string
+        order_number:
+          type: string
+        pet: {}
+        address:
+          nullable: true
+          readOnly: true
+      required:
+      - address
+      - cost
+      - ends
+      - id
+      - logs
+      - order_number
+      - pet
+      - refund_pending
+      - starts
+      - title
+    SlotData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        service:
+          type: integer
+        area:
+          type: string
+          maxLength: 60
+        starts:
+          type: string
+          format: date-time
+        ends:
+          type: string
+          format: date-time
+        remaining:
+          type: integer
+          readOnly: true
+      required:
+      - area
+      - ends
+      - id
+      - remaining
+      - service
+      - starts
+    TicketData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        order:
+          type: string
+        subject:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 1000
+        status:
+          $ref: '#/components/schemas/TicketStatus'
+        resolution:
+          type: string
+          maxLength: 1000
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        updated:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created
+      - description
+      - id
+      - order
+      - subject
+      - updated
+    TicketInput:
+      type: object
+      properties:
+        subject:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 1000
+      required:
+      - description
+      - subject
+    TicketStatus:
+      enum:
+      - open
+      - working
+      - done
+      type: string
+      description: |-
+        * `open` - 待处理
+        * `working` - 处理中
+        * `done` - 已处理
+    VisitAction:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/ActionEnum'
+        note:
+          type: string
+          maxLength: 1000
+        checklist:
+          type: array
+          items:
+            type: string
+            maxLength: 100
+          maxItems: 30
+        photo:
+          type: string
+          format: uri
+          nullable: true
+          writeOnly: true
+      required:
+      - action
+    VisitData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        starts:
+          type: string
+          format: date-time
+        ends:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/VisitStatus'
+        cost:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        offer_until:
+          type: string
+          format: date-time
+          nullable: true
+        arrived_at:
+          type: string
+          format: date-time
+          nullable: true
+        finished_at:
+          type: string
+          format: date-time
+          nullable: true
+        checklist: {}
+        refund_pending:
+          type: boolean
+          readOnly: true
+        logs:
+          type: array
+          items:
+            $ref: '#/components/schemas/LogData'
+      required:
+      - cost
+      - ends
+      - id
+      - logs
+      - refund_pending
+      - starts
+    VisitStatus:
+      enum:
+      - waiting
+      - offered
+      - accepted
+      - started
+      - issue
+      - done
+      - cancelled
+      type: string
+      description: |-
+        * `waiting` - 待派单
+        * `offered` - 待接单
+        * `accepted` - 已接单
+        * `started` - 服务中
+        * `issue` - 异常待处理
+        * `done` - 已完成
+        * `cancelled` - 已取消
+  securitySchemes:
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token <token>

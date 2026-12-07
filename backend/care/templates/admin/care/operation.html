@@ -1,0 +1,9 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>{{ original }}</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="submit-row"><input type="submit" value="确认">{{ form.media }}</div>
+</form>
+{% endblock %}

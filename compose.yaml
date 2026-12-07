@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: petcare
+      POSTGRES_USER: petcare
+      POSTGRES_PASSWORD: petcare-local-only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - petcare-postgres:/var/lib/postgresql/data
+
+volumes:
+  petcare-postgres:

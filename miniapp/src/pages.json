@@ -1,0 +1,27 @@
+{
+  "pages": [
+    { "path": "pages/home/index", "style": { "navigationBarTitleText": "宠物到家" } },
+    { "path": "pages/shop/index", "style": { "navigationBarTitleText": "宠物商城" } },
+    { "path": "pages/orders/index", "style": { "navigationBarTitleText": "我的订单" } },
+    { "path": "pages/profile/index", "style": { "navigationBarTitleText": "我的" } },
+    { "path": "pages/checkout/index", "style": { "navigationBarTitleText": "确认下单" } },
+    { "path": "pages/order/index", "style": { "navigationBarTitleText": "订单详情" } },
+    { "path": "pages/work/index", "style": { "navigationBarTitleText": "喂养师 · 工作台" } },
+    { "path": "pages/task/index", "style": { "navigationBarTitleText": "上门任务" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#f8f5ec",
+    "backgroundColor": "#f8f5ec"
+  },
+  "tabBar": {
+    "color": "#59665b", "selectedColor": "#205b42",
+    "backgroundColor": "#fffdf8", "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/shop/index", "text": "商城" },
+      { "pagePath": "pages/orders/index", "text": "订单" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  }
+}

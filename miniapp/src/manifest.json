@@ -1,0 +1,15 @@
+{
+  "name": "宠物到家",
+  "appid": "",
+  "description": "宠物上门喂养与自营商城",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "vueVersion": "3",
+  "uniStatistics": { "enable": false },
+  "mp-weixin": {
+    "appid": "",
+    "setting": { "urlCheck": true, "es6": true },
+    "usingComponents": true
+  },
+  "h5": { "router": { "mode": "hash" } }
+}
